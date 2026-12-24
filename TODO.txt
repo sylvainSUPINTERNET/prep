@@ -1,0 +1,7 @@
+- Créer un compte bancaire.
+- Consulter son solde.
+- Déposer de l'argent.
+- Retirer de l'argent.
+- Effectuer un virement vers un autre compte.
+- Consulter son historique paginé.
+- Consulter le détail d'une opération.
