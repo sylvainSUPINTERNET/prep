@@ -23,5 +23,6 @@ public class TransferFacade {
 
     public void fallbackTransfer(Long fromAccountId, Long toAccountId, BigDecimal amount, Throwable throwable) {
         System.out.println("fallback transfer, reason: " + throwable.getMessage());
+        throw new RuntimeException("Transfer service is currently unavailable. Please try again later.");
     }
 }
