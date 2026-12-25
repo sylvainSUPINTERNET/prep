@@ -32,7 +32,9 @@ dependencies {
     testImplementation 'org.testcontainers:postgresql'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     "testcontainersClasspath"("org.testcontainers:testcontainers-postgresql:2.0.5")
-    implementation("io.github.resilience4j:resilience4j-all:2.4.0")
+    implementation "io.github.resilience4j:resilience4j-spring-boot4:2.4.0"
+    implementation "org.springframework.boot:spring-boot-starter-aspectj"
+    implementation "org.springframework.boot:spring-boot-starter-actuator"
 }
 
 tasks.named('test') {

@@ -1,0 +1,27 @@
+package com.prep.bank.facades;
+
+import com.prep.bank.services.IAccountService;
+import io.github.resilience4j.bulkhead.annotation.Bulkhead;
+import io.github.resilience4j.ratelimiter.annotation.RateLimiter;
+import org.springframework.stereotype.Service;
+
+import java.math.BigDecimal;
+
+@Service
+public class TransferFacade {
+    private final IAccountService accountService;
+
+    public TransferFacade(IAccountService accountService) {
+        this.accountService = accountService;
+    }
+
+    @RateLimiter(name="transferFunds", fallbackMethod = "fallbackTransfer")
+    @Bulkhead(name = "transferFunds", type = Bulkhead.Type.SEMAPHORE)
+    public void execute(Long fromAccountId, Long toAccountId, BigDecimal amount) {
+        accountService.transferFunds(fromAccountId, toAccountId, amount);
+    }
+
+    public void fallbackTransfer(Long fromAccountId, Long toAccountId, BigDecimal amount, Throwable throwable) {
+        System.out.println("fallback transfer, reason: " + throwable.getMessage());
+    }
+}

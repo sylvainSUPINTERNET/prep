@@ -1,6 +1,7 @@
 package com.prep.bank.controllers;
 
 import com.prep.bank.entities.Account;
+import com.prep.bank.facades.TransferFacade;
 import com.prep.bank.services.IAccountService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -15,9 +16,11 @@ import java.math.BigDecimal;
 public class AccountController {
 
     private final IAccountService accountService;
+    private final TransferFacade transferFacade;
 
-    public AccountController(IAccountService accountService) {
+    public AccountController(IAccountService accountService, TransferFacade transferFacade) {
         this.accountService = accountService;
+        this.transferFacade = transferFacade;
     }
 
     @GetMapping("/create")
@@ -40,6 +43,6 @@ public class AccountController {
     public void transferFunds(@PathVariable Long fromAccountId,
                               @PathVariable Long toAccountId,
                               @PathVariable BigDecimal amount) {
-        accountService.transferFunds(fromAccountId, toAccountId, amount);
+        transferFacade.execute(fromAccountId, toAccountId, amount);
     }
 }
