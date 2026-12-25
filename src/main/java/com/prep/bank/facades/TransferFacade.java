@@ -15,14 +15,16 @@ public class TransferFacade {
         this.accountService = accountService;
     }
 
-    @RateLimiter(name="transferFunds", fallbackMethod = "fallbackTransfer")
+    //@RateLimiter(name="transferFunds", fallbackMethod = "fallbackTransfer")
+    @RateLimiter(name="transferFunds")
     @Bulkhead(name = "transferFunds", type = Bulkhead.Type.SEMAPHORE)
     public void execute(Long fromAccountId, Long toAccountId, BigDecimal amount) {
         accountService.transferFunds(fromAccountId, toAccountId, amount);
     }
 
+    /*
     public void fallbackTransfer(Long fromAccountId, Long toAccountId, BigDecimal amount, Throwable throwable) {
         System.out.println("fallback transfer, reason: " + throwable.getMessage());
         throw new RuntimeException("Transfer service is currently unavailable. Please try again later.");
-    }
+    }*/
 }
