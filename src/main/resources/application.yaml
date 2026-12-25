@@ -23,7 +23,7 @@ resilience4j:
       transferFunds:
         max-concurrent-calls: 8
         max-wait-duration: 0ms
-  rate-limiter:
+  ratelimiter:
     instances:
       transferFunds:
         limit-for-period: 10
