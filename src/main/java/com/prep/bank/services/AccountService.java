@@ -49,7 +49,7 @@ public class AccountService implements IAccountService {
 
     @Override
     @Transactional
-    public void transferFunds(Long fromAccountId, Long toAccountId, BigDecimal amount) {
+    public void transferFunds(Long fromAccountId, Long toAccountId, BigDecimal amount, UUID idempotencyKey) {
         if ( fromAccountId.equals(toAccountId) ) {
             throw new IllegalArgumentException("Cannot transfer funds to the same account");
         }

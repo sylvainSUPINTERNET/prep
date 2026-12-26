@@ -3,13 +3,10 @@ package com.prep.bank.controllers;
 import com.prep.bank.entities.Account;
 import com.prep.bank.facades.TransferFacade;
 import com.prep.bank.services.IAccountService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/accounts")
@@ -42,7 +39,8 @@ public class AccountController {
     @GetMapping("/transfer/{fromAccountId}/{toAccountId}/{amount}")
     public void transferFunds(@PathVariable Long fromAccountId,
                               @PathVariable Long toAccountId,
-                              @PathVariable BigDecimal amount) {
-        transferFacade.execute(fromAccountId, toAccountId, amount);
+                              @PathVariable BigDecimal amount,
+                              @RequestHeader("Idempotency-Key") UUID idempotencyKey) {
+        transferFacade.execute(fromAccountId, toAccountId, amount, idempotencyKey);
     }
 }
