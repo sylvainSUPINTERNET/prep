@@ -1,7 +1,7 @@
 package com.prep.bank.entities;
 
 public enum Status {
-    IN_PROGRESS,
+    PLANNED,
     COMPLETED,
     REJECTED
 }
